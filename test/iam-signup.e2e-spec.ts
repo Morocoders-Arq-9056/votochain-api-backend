@@ -63,6 +63,30 @@ describe('IAM identity lifecycle (e2e)', () => {
     expect(res.body.statusCode).toBe(HttpStatus.CONFLICT);
   });
 
+  it('opens an email-verification challenge after signup without exposing its code', async () => {
+    const { email: address } = await signUp('onboarding');
+
+    await expect.poll(async () => {
+      const result = await server().get('/api/v1/challenges')
+        .query({ email: address, purpose: 'email-verification' })
+        .expect(HttpStatus.OK);
+      return result.body;
+    }, { timeout: 3000 }).toEqual([
+      expect.objectContaining({
+        challengeId: expect.stringMatching(/^ch-/),
+        purpose: 'email-verification',
+        standing: 'OPEN',
+        attempts: 0,
+      }),
+    ]);
+
+    const { body } = await server().get('/api/v1/challenges')
+      .query({ email: address, purpose: 'email-verification' })
+      .expect(HttpStatus.OK);
+    expect(body[0]).not.toHaveProperty('code');
+    expect(body[0]).not.toHaveProperty('codeHash');
+  });
+
   it('POST a malformed email → 400; POST a weak password → 400', async () => {
     await server().post('/api/v1/users').send({ email: 'not-an-email', password }).expect(HttpStatus.BAD_REQUEST);
     await server().post('/api/v1/users').send({ email: email('weak'), password: 'corta' }).expect(HttpStatus.BAD_REQUEST);
