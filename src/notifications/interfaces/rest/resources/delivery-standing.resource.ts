@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsInt, IsNotEmpty, IsOptional, IsString, Min } from 'class-validator';
 import { DispatchStanding } from '../../../domain/model/valueobjects/dispatch-standing.value-object.js';
 
@@ -9,6 +9,7 @@ import { DispatchStanding } from '../../../domain/model/valueobjects/dispatch-st
  * @author Ethan Matias Aliaga Aguirre
  * @since 2026-09-28
  */
+@ApiSchema({ name: 'DispatchStandingResource' })
 export class DeliveryStandingResource {
   /** Dispatch identity (`dsp-` prefixed). */
   @ApiProperty({ example: 'dsp-3fa85f64-5717-4562-b3fc-2c963f66afa6' })

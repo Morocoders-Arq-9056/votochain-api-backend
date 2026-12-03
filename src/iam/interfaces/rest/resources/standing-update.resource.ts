@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsIn, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 /**
@@ -9,6 +9,7 @@ import { IsIn, IsNotEmpty, IsOptional, IsString } from 'class-validator';
  * @author Ethan Matias Aliaga Aguirre
  * @since 2026-09-26
  */
+@ApiSchema({ name: 'IamStandingUpdateResource' })
 export class StandingUpdateResource {
   /** Desired standing: ACTIVE | SUSPENDED. */
   @ApiProperty({ enum: ['ACTIVE', 'SUSPENDED'], example: 'SUSPENDED' })

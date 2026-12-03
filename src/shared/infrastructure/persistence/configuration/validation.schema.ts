@@ -3,6 +3,7 @@ import Joi from 'joi';
 export const validationSchema = Joi.object({
   NODE_ENV: Joi.string().valid('development', 'production', 'test').default('development'),
   SERVER_PORT: Joi.number().default(3000),
+  APP_HOST: Joi.string().default('0.0.0.0'),
   API_PREFIX: Joi.string().default('api/v1'),
   CORS_ALLOWED_ORIGINS: Joi.string().default('http://localhost:3000'),
   DB_HOST: Joi.string().required(),

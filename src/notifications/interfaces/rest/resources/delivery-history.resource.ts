@@ -1,4 +1,4 @@
-import { ApiProperty } from '@nestjs/swagger';
+import { ApiProperty, ApiSchema } from '@nestjs/swagger';
 import { IsArray, IsNotEmpty, IsOptional, IsString } from 'class-validator';
 
 /**
@@ -7,6 +7,7 @@ import { IsArray, IsNotEmpty, IsOptional, IsString } from 'class-validator';
  * @author Ethan Matias Aliaga Aguirre
  * @since 2026-09-28
  */
+@ApiSchema({ name: 'DispatchAttemptResource' })
 export class DeliveryAttemptResource {
   /** Moment the outcome was recorded (ISO string). */
   @ApiProperty({ example: '2026-09-28T12:00:00.000Z' })
